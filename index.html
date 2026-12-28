@@ -325,7 +325,7 @@
             </div>
           </div>
 
-          <!-- Slide 3 (파일명 공백 없음 주의: B (118)♥.jpg) -->
+          <!-- Slide 3 -->
           <div class="gallery-slide relative aspect-[4/5] bg-[#EBE8E3] cursor-pointer" onclick="openLightbox(2)">
             <img
               src="seoyun_3.jpg"
@@ -770,11 +770,11 @@
 
     // 6. 갤러리 슬라이드 & 라이트박스
     const galleryImages = [
-      'A (25) ♥.jpg',
-      'B (53) ♥.jpg',
-      'B (118)♥.jpg',
-      'C (51) ♥.jpg',
-      'C (96) ♥.jpg'
+      'seoyun_1.jpg',
+      'seoyun_2.jpg',
+      'seoyun_3.jpg',
+      'seoyun_4.jpg',
+      'seoyun_5.jpg'
     ];
     let currentSlide = 0;
     let lightboxIndex = 0;
@@ -830,39 +830,4 @@
       lightboxIndex = index;
       const modal = document.getElementById('lightbox');
       const img = document.getElementById('lightbox-img');
-      const caption = document.getElementById('lightbox-caption');
-      if (!modal || !img || !caption) return;
-
-      img.src = galleryImages[lightboxIndex];
-      caption.textContent = `${lightboxIndex + 1} / ${galleryImages.length}`;
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox(event) {
-      if (event && event.target && event.target.id !== 'lightbox') return;
-      const modal = document.getElementById('lightbox');
-      if (modal) modal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    function stepLightbox(direction) {
-      lightboxIndex = (lightboxIndex + direction + galleryImages.length) % galleryImages.length;
-      const img = document.getElementById('lightbox-img');
-      const caption = document.getElementById('lightbox-caption');
-      if (img) img.src = galleryImages[lightboxIndex];
-      if (caption) caption.textContent = `${lightboxIndex + 1} / ${galleryImages.length}`;
-      goToSlide(lightboxIndex);
-    }
-
-    // 초기화
-    window.addEventListener('DOMContentLoaded', () => {
-      renderCalendar();
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-      initReveal();
-      initGallery();
-    });
-  </script>
-</body>
-</html>
+      const caption = document.getElementById('lightbox
